@@ -91,6 +91,9 @@ def pick(candidates):
     best = None
     for text, score in candidates:
         assert 1 <= len(text) <= 1000, f"candidate over gate: {len(text)} chars"
+        non_ws = len("".join(text.split()))
+        assert 1 <= non_ws <= 1000, \
+            f"candidate over gate: {non_ws} non-whitespace chars"
         assert text.strip(), "candidate is blank"
         lowered = text.lower()
         assert not any(c in lowered for c in BANNED_CLICHES), \
